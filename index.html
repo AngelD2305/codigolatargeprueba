@@ -1,0 +1,2419 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LATARGE | Academia Integral de Cursos</title>
+  <style>
+    :root {
+      --blue-dark: #163d82;
+      --blue-main: #1d4ed8;
+      --blue-soft: #eff6ff;
+      --magenta: #d9468f;
+      --magenta-soft: #fdf2f8;
+      --whatsapp: #16a34a;
+      --whatsapp-dark: #15803d;
+      --bg: #f4f7fb;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --danger: #dc2626;
+      --danger-soft: #fef2f2;
+      --success: #15803d;
+      --success-soft: #f0fdf4;
+      --warning: #b45309;
+      --warning-soft: #fffbeb;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--blue-dark) 0%, var(--blue-main) 65%, var(--magenta) 100%);
+      color: #fff;
+      padding: 14px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      box-shadow: 0 4px 12px rgba(22, 61, 130, 0.16);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-logo-img {
+      height: 48px;
+      max-width: 150px;
+      object-fit: contain;
+      background: #fff;
+      padding: 4px 8px;
+      border-radius: 10px;
+    }
+
+    .brand-fallback {
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      background: #fff;
+      color: var(--blue-dark);
+      font-weight: 900;
+      font-size: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .brand-text h1 {
+      font-size: 20px;
+      letter-spacing: 1px;
+      line-height: 1.1;
+    }
+
+    .brand-text p {
+      font-size: 12px;
+      opacity: 0.92;
+    }
+
+    nav {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .nav-btn {
+      background: rgba(255, 255, 255, 0.16);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 8px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 13px;
+    }
+
+    .nav-btn.active, .nav-btn:hover {
+      background: #fff;
+      color: var(--blue-dark);
+    }
+
+    .nav-btn.staff-btn {
+      background: rgba(15, 23, 42, 0.35);
+      border-color: rgba(255, 255, 255, 0.5);
+    }
+
+    main {
+      width: 100%;
+      max-width: 1180px;
+      margin: 24px auto;
+      padding: 0 18px;
+      flex: 1;
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: 14px;
+      padding: 24px;
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.05);
+      border-top: 5px solid var(--magenta);
+      margin-bottom: 20px;
+    }
+
+    .card.blue-top {
+      border-top-color: var(--blue-main);
+    }
+
+    .card h2 {
+      color: var(--blue-dark);
+      margin-bottom: 6px;
+      font-size: 22px;
+    }
+
+    .card h3 {
+      color: var(--blue-dark);
+      margin-bottom: 8px;
+      font-size: 17px;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    .hero-banner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .rate-pill {
+      background: var(--blue-soft);
+      border: 1px solid #bfdbfe;
+      padding: 12px 16px;
+      border-radius: 12px;
+      text-align: right;
+    }
+
+    .rate-pill span {
+      display: block;
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .rate-pill strong {
+      font-size: 18px;
+      color: var(--blue-dark);
+    }
+
+    .btn-wa {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 12px;
+      background: var(--whatsapp);
+      color: #fff;
+      text-decoration: none;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 13px;
+    }
+
+    .btn-wa:hover {
+      background: var(--whatsapp-dark);
+    }
+
+    .catalog-filters {
+      display: grid;
+      grid-template-columns: 240px 1fr;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    @media (max-width: 640px) {
+      .catalog-filters {
+        grid-template-columns: 1fr;
+      }
+      .rate-pill {
+        text-align: left;
+        width: 100%;
+      }
+    }
+
+    select, input[type="text"], input[type="email"], input[type="tel"], input[type="date"], input[type="file"], input[type="number"], input[type="password"] {
+      width: 100%;
+      padding: 10px 13px;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      font-size: 14px;
+      background: #fff;
+      outline: none;
+      color: var(--text);
+    }
+
+    select:focus, input:focus {
+      border-color: var(--blue-main);
+    }
+
+    .courses-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 16px;
+    }
+
+    .course-item {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.04);
+      transition: transform 0.15s;
+    }
+
+    .course-item:hover {
+      transform: translateY(-2px);
+      border-color: #93c5fd;
+    }
+
+    .badges-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+
+    .city-badge {
+      display: inline-block;
+      background: var(--magenta-soft);
+      color: var(--magenta);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .cupo-badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--success-soft);
+      color: var(--success);
+    }
+
+    .cupo-badge.full {
+      background: var(--danger-soft);
+      color: var(--danger);
+    }
+
+    .status-pill {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .status-pill.pendiente {
+      background: var(--warning-soft);
+      color: var(--warning);
+    }
+
+    .status-pill.aprobado {
+      background: var(--success-soft);
+      color: var(--success);
+    }
+
+    .status-pill.rechazado {
+      background: var(--danger-soft);
+      color: var(--danger);
+    }
+
+    .course-item h3 {
+      font-size: 16px;
+      color: var(--blue-dark);
+      line-height: 1.35;
+      margin-bottom: 10px;
+    }
+
+    .course-meta {
+      font-size: 13px;
+      color: var(--text);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      background: #f8fafc;
+      padding: 10px 12px;
+      border-radius: 8px;
+    }
+
+    .course-meta span strong {
+      color: var(--blue-dark);
+    }
+
+    .btn-enroll, .btn-primary {
+      width: 100%;
+      padding: 11px 16px;
+      border: none;
+      border-radius: 8px;
+      background: linear-gradient(135deg, var(--blue-main), var(--magenta));
+      color: #fff;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    .btn-enroll:hover, .btn-primary:hover {
+      opacity: 0.95;
+    }
+
+    .btn-enroll:disabled, .btn-secondary:disabled, .btn-sm:disabled {
+      background: #cbd5e1;
+      color: #64748b;
+      border-color: #cbd5e1;
+      cursor: not-allowed;
+      opacity: 1;
+    }
+
+    .btn-secondary {
+      padding: 10px 15px;
+      border: 1px solid var(--blue-main);
+      border-radius: 8px;
+      background: #fff;
+      color: var(--blue-main);
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--blue-soft);
+    }
+
+    .btn-sm {
+      padding: 6px 11px;
+      border-radius: 7px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      border: 1px solid transparent;
+    }
+
+    .btn-approve {
+      background: var(--success-soft);
+      color: var(--success);
+      border-color: #86efac;
+    }
+
+    .btn-approve:hover:not(:disabled) {
+      background: #dcfce7;
+    }
+
+    .btn-reject, .btn-remove {
+      background: var(--danger-soft);
+      color: var(--danger);
+      border: 1px solid #fecaca;
+      padding: 6px 10px;
+      border-radius: 7px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-reject:hover:not(:disabled), .btn-remove:hover {
+      background: #fee2e2;
+    }
+
+    .btn-view {
+      background: var(--blue-soft);
+      color: var(--blue-dark);
+      border-color: #bfdbfe;
+    }
+
+    .btn-view:hover {
+      background: #dbeafe;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+      margin-top: 18px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .form-group.full {
+      grid-column: 1 / -1;
+    }
+
+    .form-group label {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--blue-dark);
+    }
+
+    .add-course-row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 10px;
+      align-items: center;
+    }
+
+    @media (max-width: 640px) {
+      .add-course-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .selected-courses-list {
+      margin-top: 8px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: #f8fafc;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .selected-course-item {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .selected-course-info {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .selected-course-info strong {
+      font-size: 14px;
+      color: var(--blue-dark);
+    }
+
+    .selected-course-info span {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .selected-course-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .course-price-tag {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .hint-text {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .error-text {
+      font-size: 12px;
+      color: var(--danger);
+      font-weight: 600;
+      display: none;
+    }
+
+    .error-text.visible {
+      display: block;
+    }
+
+    @media (max-width: 720px) {
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .summary-box {
+      background: var(--blue-soft);
+      border: 1px solid #bfdbfe;
+      border-radius: 12px;
+      padding: 16px;
+      margin-top: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .summary-box strong {
+      color: var(--blue-dark);
+      font-size: 17px;
+    }
+
+    .receipt-preview {
+      margin-top: 8px;
+      padding: 10px;
+      border: 1px dashed #cbd5e1;
+      border-radius: 10px;
+      background: #f8fafc;
+      display: none;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .receipt-preview.visible {
+      display: flex;
+    }
+
+    .receipt-preview img {
+      width: 64px;
+      height: 64px;
+      object-fit: cover;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+    }
+
+    .alert-box {
+      padding: 14px 16px;
+      border-radius: 10px;
+      margin-top: 16px;
+      font-size: 14px;
+      line-height: 1.5;
+      display: none;
+    }
+
+    .alert-box.success {
+      display: block;
+      background: var(--success-soft);
+      border: 1px solid #86efac;
+      color: var(--success);
+    }
+
+    .alert-box.error {
+      display: block;
+      background: var(--danger-soft);
+      border: 1px solid #fca5a5;
+      color: var(--danger);
+    }
+
+    /* Estilos Paso 4: Paneles Staff y Directivos */
+    .staff-topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      background: var(--blue-soft);
+      border: 1px solid #bfdbfe;
+      padding: 14px 18px;
+      border-radius: 12px;
+      margin-bottom: 18px;
+    }
+
+    .staff-subnav {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .subtab-btn {
+      padding: 9px 14px;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+      background: #fff;
+      color: var(--text);
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .subtab-btn.active {
+      background: var(--blue-dark);
+      color: #fff;
+      border-color: var(--blue-dark);
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    .kpi-card {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+    }
+
+    .kpi-card span {
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .kpi-card strong {
+      display: block;
+      font-size: 22px;
+      color: var(--blue-dark);
+      margin-top: 4px;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin-top: 12px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      background: #fff;
+    }
+
+    th, td {
+      padding: 11px 12px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    th {
+      background: #f8fafc;
+      color: var(--blue-dark);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .perm-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 14px;
+      margin-top: 12px;
+    }
+
+    .perm-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      background: #f8fafc;
+    }
+
+    .perm-card h4 {
+      color: var(--blue-dark);
+      font-size: 15px;
+      margin-bottom: 4px;
+    }
+
+    .perm-check {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      margin-top: 8px;
+      cursor: pointer;
+    }
+
+    .course-culminar-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 0;
+      border-bottom: 1px dashed #e2e8f0;
+    }
+
+    .course-culminar-row:last-child {
+      border-bottom: none;
+    }
+
+    /* Modal para inspeccionar comprobante */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.65);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 999;
+    }
+
+    .modal-box {
+      background: #fff;
+      border-radius: 14px;
+      max-width: 680px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 22px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.25);
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      gap: 10px;
+    }
+
+    .receipt-viewer {
+      margin-top: 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+      background: #f8fafc;
+      text-align: center;
+    }
+
+    .receipt-viewer img {
+      max-width: 100%;
+      max-height: 420px;
+      border-radius: 8px;
+    }
+
+    .receipt-viewer iframe {
+      width: 100%;
+      height: 420px;
+      border: none;
+      border-radius: 8px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    footer {
+      text-align: center;
+      padding: 16px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="brand">
+      <img id="headerLogo" class="brand-logo-img hidden" alt="Logo LATARGE" onload="showLogo()" onerror="hideLogo()" />
+      <div id="headerFallback" class="brand-fallback">L</div>
+      <div class="brand-text">
+        <h1>LATARGE</h1>
+        <p>Academia Integral de Cursos</p>
+      </div>
+    </div>
+
+    <nav id="mainNav">
+      <!-- Vista Pública / Estudiantes -->
+      <button class="nav-btn active" data-sec="secInfo" onclick="openSection('secInfo', this)">Cursos y Horarios</button>
+      <button class="nav-btn" data-sec="secForm" onclick="openSection('secForm', this)">Inscripción</button>
+      <button class="nav-btn" data-sec="secStudentPortal" onclick="openSection('secStudentPortal', this)">Consulta Estudiante</button>
+
+      <!-- Pestañas exclusivas para Staff autenticado (ocultas para estudiantes) -->
+      <button class="nav-btn hidden" id="navDirectivos" data-sec="secDirectivos" onclick="openSection('secDirectivos', this)">Panel Directivos</button>
+      <button class="nav-btn hidden" id="navAdmin" data-sec="secAdmin" onclick="openSection('secAdmin', this)">Panel Administrativo</button>
+      <button class="nav-btn hidden" id="navCert" data-sec="secCert" onclick="openSection('secCert', this)">Certificados</button>
+
+      <!-- Botón de acceso exclusivo para administración y encargados de sede -->
+      <button class="nav-btn staff-btn" id="navStaffAccess" onclick="openStaffAccess()">Acceso Personal</button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- PASO 2: CATÁLOGO INFORMATIVO -->
+    <section id="secInfo">
+      <div class="card hero-banner">
+        <div>
+          <h2>¡Educación para el Futuro!</h2>
+          <p>Consulta los cursos disponibles por sede, cupos restantes, horarios y el monto equivalente según la tasa oficial del día.</p>
+          <a id="waLink" class="btn-wa" href="https://wa.me/584246955078" target="_blank" rel="noopener noreferrer">
+            WhatsApp Directo: <span id="waLabel">0424-695-5078</span>
+          </a>
+        </div>
+
+        <div class="rate-pill">
+          <span>Tasa del dólar del día</span>
+          <strong id="dailyRateDisplay">Bs. 52,00 / $1</strong>
+          <span style="font-size:11px; margin-top:2px;">Actualizada por administración</span>
+        </div>
+      </div>
+
+      <div class="catalog-filters">
+        <select id="infoCityFilter" onchange="renderCatalog()">
+          <option value="Punto Fijo">Sede: Punto Fijo</option>
+          <option value="Coro">Sede: Coro</option>
+          <option value="Churuguara">Sede: Churuguara</option>
+          <option value="Maracay">Sede: Maracay</option>
+          <option value="Dabajuro">Sede: Dabajuro</option>
+        </select>
+
+        <input type="text" id="infoSearch" placeholder="Buscar curso por nombre (ej. Farmacia, Barbería, Inglés)..." oninput="renderCatalog()" />
+      </div>
+
+      <div id="coursesGrid" class="courses-grid"></div>
+    </section>
+
+    <!-- PASO 3: FORMULARIO DE INSCRIPCIÓN -->
+    <section id="secForm" class="card hidden">
+      <h2>Formulario de Inscripción</h2>
+      <p>Completa tus datos (edad mínima requerida: 15 años), agrega uno o varios cursos de la sede y verifica el total acumulado antes de enviar tu comprobante.</p>
+
+      <form id="enrollForm" onsubmit="handleEnrollSubmit(event)" novalidate>
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="formCity">Sede *</label>
+            <select id="formCity" onchange="handleCityChange()" required>
+              <option value="Punto Fijo">Punto Fijo</option>
+              <option value="Coro">Coro</option>
+              <option value="Churuguara">Churuguara</option>
+              <option value="Maracay">Maracay</option>
+              <option value="Dabajuro">Dabajuro</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="formCoursePicker">Agregar Curso a tu Inscripción *</label>
+            <div class="add-course-row">
+              <select id="formCoursePicker" onchange="updateAddCourseButton()"></select>
+              <button type="button" id="btnAddCourse" class="btn-secondary" onclick="addCourseToSelection()">
+                + Agregar curso
+              </button>
+            </div>
+            <span class="hint-text" id="pickerCupoHint">Selecciona un curso para ver disponibilidad de cupos.</span>
+          </div>
+
+          <div class="form-group full">
+            <label>Cursos Seleccionados (puedes agregar los que desees)</label>
+            <div id="selectedCoursesList" class="selected-courses-list"></div>
+            <span class="error-text" id="errCourses">Debes agregar al menos un curso disponible para inscribirte.</span>
+          </div>
+
+          <div class="form-group">
+            <label for="studentName">Nombres y Apellidos *</label>
+            <input type="text" id="studentName" placeholder="Ej. María Gabriela Pérez" required />
+            <span class="error-text" id="errName">Ingresa tu nombre y apellido completo.</span>
+          </div>
+
+          <div class="form-group">
+            <label for="studentId">Cédula de Identidad *</label>
+            <input type="text" id="studentId" placeholder="Ej. V-28.456.789" required />
+            <span class="error-text" id="errId">Ingresa tu número de cédula.</span>
+          </div>
+
+          <div class="form-group">
+            <label for="studentBirth">Fecha de Nacimiento (Mínimo 15 años) *</label>
+            <input type="date" id="studentBirth" onchange="validateAgeField()" required />
+            <span class="hint-text" id="ageHint">Debes tener al menos 15 años cumplidos.</span>
+            <span class="error-text" id="errAge">Lo sentimos, la edad mínima para inscribirse es de 15 años.</span>
+          </div>
+
+          <div class="form-group">
+            <label for="studentPhone">Teléfono / WhatsApp *</label>
+            <input type="tel" id="studentPhone" placeholder="Ej. 0412-0000000" required />
+            <span class="error-text" id="errPhone">Ingresa un teléfono de contacto válido.</span>
+          </div>
+
+          <div class="form-group full">
+            <label for="studentEmail">Correo Electrónico *</label>
+            <input type="email" id="studentEmail" placeholder="Ej. correo@ejemplo.com" required />
+            <span class="error-text" id="errEmail">Ingresa un correo electrónico válido.</span>
+          </div>
+
+          <div class="form-group full">
+            <div class="summary-box">
+              <div>
+                <div class="hint-text">Total de cursos elegidos</div>
+                <strong id="summaryCoursesCount">0 cursos seleccionados</strong>
+                <div class="hint-text" id="summarySchedule">Los montos de cada curso se suman automáticamente</div>
+              </div>
+              <div style="text-align: right;">
+                <div class="hint-text">Total a pagar (Tasa: <span id="summaryRate">Bs. 52.00</span>)</div>
+                <strong id="summaryAmount">$0.00 · Bs. 0.00</strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="paymentRef">Referencia / Nro. de Operación *</label>
+            <input type="text" id="paymentRef" placeholder="Ej. 0019283746" required />
+            <span class="error-text" id="errRef">Indica el número de referencia de pago.</span>
+          </div>
+
+          <div class="form-group">
+            <label for="paymentReceipt">Comprobante de Pago (Imagen o PDF) *</label>
+            <input type="file" id="paymentReceipt" accept="image/*,.pdf" onchange="handleReceiptChange(event)" required />
+            <span class="error-text" id="errReceipt">Adjunta el comprobante de pago (máx. 5 MB).</span>
+          </div>
+
+          <div class="form-group full">
+            <div id="receiptPreview" class="receipt-preview">
+              <img id="receiptThumb" alt="Vista previa comprobante" />
+              <div>
+                <strong id="receiptFileName">archivo.jpg</strong>
+                <div class="hint-text" id="receiptFileSize">0 KB</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-group full">
+            <button type="submit" class="btn-primary">Enviar Solicitud de Inscripción</button>
+          </div>
+        </div>
+      </form>
+
+      <div id="enrollAlert" class="alert-box"></div>
+    </section>
+
+    <!-- PANEL 3 (VISTA ESTUDIANTES - SOLO CONSULTA DE ESTATUS SIN ACCESO A PANELES INTERNOS) -->
+    <section id="secStudentPortal" class="card hidden">
+      <h2>Panel de Consulta para Estudiantes</h2>
+      <p>Ingresa tu número de cédula o código de inscripción (ej. <strong>INS-...</strong>) para verificar si tu comprobante fue aprobado y el estado de culminación de tus cursos.</p>
+
+      <div class="add-course-row" style="margin-top: 14px;">
+        <input type="text" id="studentLookupQuery" placeholder="Ej. V-28.456.789 o INS-173..." onkeydown="if(event.key==='Enter') lookupStudentStatus()" />
+        <button type="button" class="btn-secondary" onclick="lookupStudentStatus()">Consultar mi estatus</button>
+      </div>
+
+      <div id="studentLookupResults" style="margin-top: 16px;"></div>
+    </section>
+
+    <!-- LOGIN EXCLUSIVO PARA ADMINISTRACIÓN Y ENCARGADOS DE SEDE -->
+    <section id="secStaffLogin" class="card blue-top hidden" style="max-width: 520px; margin: 0 auto;">
+      <h2>Acceso Restringido — Personal Autorizado</h2>
+      <p>Exclusivo para Administración General y Supervisores/Encargados de Sede. Los estudiantes no tienen acceso a estos módulos.</p>
+
+      <form onsubmit="handleStaffLogin(event)" style="margin-top: 16px; display: flex; flex-direction: column; gap: 14px;">
+        <div class="form-group">
+          <label for="loginUser">Usuario</label>
+          <input type="text" id="loginUser" placeholder="Ej. admin o sup_puntofijo" required />
+        </div>
+        <div class="form-group">
+          <label for="loginPass">Clave de acceso</label>
+          <input type="password" id="loginPass" placeholder="••••••••" required />
+        </div>
+        <button type="submit" class="btn-primary">Iniciar Sesión en Panel Interno</button>
+      </form>
+
+      <div id="loginAlert" class="alert-box"></div>
+
+      <div class="summary-box" style="margin-top: 16px; font-size: 12px;">
+        <div>
+          <strong>Cuentas de prueba (demo):</strong><br />
+          • Admin General: <code>admin</code> / <code>admin123</code><br />
+          • Supervisor Punto Fijo: <code>sup_puntofijo</code> / <code>1234</code><br />
+          • Supervisor Coro: <code>sup_coro</code> / <code>1234</code>
+        </div>
+      </div>
+    </section>
+
+    <!-- PANEL 2: DIRECTIVOS Y ENCARGADOS DE SEDE -->
+    <section id="secDirectivos" class="card blue-top hidden">
+      <div class="staff-topbar">
+        <div>
+          <strong id="dirUserBanner" style="color: var(--blue-dark);">Sesión activa</strong>
+          <div class="hint-text" id="dirScopeBanner">Alcance de sedes</div>
+        </div>
+        <div style="display: flex; gap: 8px; align-items: center;">
+          <select id="dirCityFilter" onchange="renderDirectivosPanel()" style="width: auto;"></select>
+          <button type="button" class="btn-reject" onclick="logoutStaff()">Cerrar sesión</button>
+        </div>
+      </div>
+
+      <h2>Panel Directivo y Encargados de Sede</h2>
+      <p>Resumen operativo de inscripciones verificadas, pendientes, recaudación estimada y estudiantes que han culminado su formación.</p>
+
+      <div class="kpi-grid" id="dirKpiGrid" style="margin-top: 16px;"></div>
+
+      <h3>Resumen por Curso en la Sede Seleccionada</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Curso</th>
+              <th>Cupo Límite</th>
+              <th>Ocupados</th>
+              <th>Disponibles</th>
+              <th>Culminados</th>
+            </tr>
+          </thead>
+          <tbody id="dirCoursesTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- PANEL 1: ADMINISTRATIVO (VERIFICACIÓN DE PAGOS, CULMINACIÓN, CUPOS Y MENOR PRIVILEGIO) -->
+    <section id="secAdmin" class="card hidden">
+      <div class="staff-topbar">
+        <div>
+          <strong id="adminUserBanner" style="color: var(--blue-dark);">Sesión activa</strong>
+          <div class="hint-text" id="adminPermsBanner">Permisos activos</div>
+        </div>
+        <button type="button" class="btn-reject" onclick="logoutStaff()">Cerrar sesión</button>
+      </div>
+
+      <h2>Panel Administrativo</h2>
+      <p>Gestión de inscripciones pendientes, verificación de comprobantes, control de culminación de cursos y permisos bajo Menor Privilegio.</p>
+
+      <div class="staff-subnav" style="margin-top: 14px;">
+        <button type="button" class="subtab-btn active" data-subtab="subInscripciones" onclick="switchAdminSubtab('subInscripciones', this)">
+          1. Verificación de Pagos y Culminación
+        </button>
+        <button type="button" class="subtab-btn" data-subtab="subCupos" onclick="switchAdminSubtab('subCupos', this)">
+          2. Cupos Límite y Tasa del Día
+        </button>
+        <button type="button" class="subtab-btn hidden" id="btnTabPermisos" data-subtab="subPermisos" onclick="switchAdminSubtab('subPermisos', this)">
+          3. Roles y Permisos (Menor Privilegio)
+        </button>
+      </div>
+
+      <!-- SUBTAB 1: VERIFICACIÓN DE PAGOS Y CULMINACIÓN -->
+      <div id="subInscripciones">
+        <div class="catalog-filters" style="grid-template-columns: 200px 200px 1fr;">
+          <select id="adminCityFilter" onchange="renderAdminInscriptions()"></select>
+          <select id="adminStatusFilter" onchange="renderAdminInscriptions()">
+            <option value="TODOS">Todos los estados</option>
+            <option value="Pendiente">Pendientes por verificar</option>
+            <option value="Aprobado">Pagos Aprobados</option>
+            <option value="Rechazado">Pagos Rechazados</option>
+          </select>
+          <input type="text" id="adminSearchInput" placeholder="Buscar por nombre, cédula, referencia o código INS-..." oninput="renderAdminInscriptions()" />
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Código / Fecha</th>
+                <th>Estudiante</th>
+                <th>Sede y Cursos (Marcar Culminado)</th>
+                <th>Pago y Comprobante</th>
+                <th>Estado Inscripción</th>
+              </tr>
+            </thead>
+            <tbody id="adminInscriptionsBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- SUBTAB 2: CUPOS LÍMITE Y TASA -->
+      <div id="subCupos" class="hidden">
+        <div id="rateControlBox" class="summary-box" style="margin-bottom: 18px;">
+          <div>
+            <strong>Tasa Oficial del Día (Bs. / $1)</strong>
+            <div class="hint-text">Actualiza el valor del dólar para el cálculo automático en catálogo e inscripciones.</div>
+          </div>
+          <div style="display: flex; gap: 8px; align-items: center;">
+            <input type="number" id="adminRateInput" step="0.01" min="1" style="width: 140px;" />
+            <button type="button" id="btnSaveRate" class="btn-secondary" onclick="saveDailyRate()">Actualizar Tasa</button>
+          </div>
+        </div>
+
+        <div class="catalog-filters">
+          <select id="cuposCityFilter" onchange="renderCuposManager()"></select>
+          <input type="text" id="cuposSearchInput" placeholder="Filtrar curso para ajustar cupos límite..." oninput="renderCuposManager()" />
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Curso</th>
+                <th>Ocupados Actuales</th>
+                <th>Cupo Límite Máximo</th>
+                <th>Acción</th>
+              </tr>
+            </thead>
+            <tbody id="cuposManagerBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- SUBTAB 3: GESTIÓN DE PERMISOS DE SUPERVISORES (SOLO ADMIN GENERAL) -->
+      <div id="subPermisos" class="hidden">
+        <div class="summary-box" style="margin-bottom: 14px;">
+          <div>
+            <strong>Control de Menor Privilegio</strong>
+            <div class="hint-text">Por defecto, cada supervisor solo tiene acceso de lectura a su sede asignada. Activa únicamente los permisos operativos que requiera.</div>
+          </div>
+        </div>
+
+        <div id="supervisorsPermGrid" class="perm-grid"></div>
+      </div>
+    </section>
+
+    <!-- PASO 5: CERTIFICADOS -->
+    <section id="secCert" class="card hidden">
+      <h2>Certificados (Exclusivo Personal Autorizado)</h2>
+      <p>En el Paso 5 conectaremos aquí la generación de certificados únicamente para los estudiantes que ya tienen el curso marcado como <strong>Culminado</strong> desde el Panel Administrativo.</p>
+    </section>
+  </main>
+
+  <!-- MODAL PARA VERIFICAR COMPROBANTE DE PAGO -->
+  <div id="receiptModal" class="modal-backdrop hidden" onclick="if(event.target===this) closeReceiptModal()">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 style="color: var(--blue-dark);">Verificación de Comprobante y Referencia</h3>
+        <button type="button" class="btn-reject" onclick="closeReceiptModal()">Cerrar</button>
+      </div>
+      <div id="modalReceiptDetails" class="course-meta"></div>
+      <div id="modalReceiptViewer" class="receipt-viewer"></div>
+      <div id="modalReceiptActions" style="display: flex; gap: 10px; margin-top: 14px; justify-content: flex-end;"></div>
+    </div>
+  </div>
+
+  <footer>
+    LATARGE — Academia Integral de Cursos · Sistema de Gestión Académica
+  </footer>
+
+  <script>
+    const LOGO_URL = "https://drive.google.com/thumbnail?id=1YITrZsEE1cOAVIhAUwVZxRwBnuMGRJv1&sz=w400";
+    const WHATSAPP_NUMBER = "584246955078";
+    const WHATSAPP_TEXT = "0424-695-5078";
+
+    let TASA_DEL_DIA = Number(localStorage.getItem("latarge_tasa_dia")) || 52.00;
+    const CUPOS_POR_DEFECTO = 10;
+
+    let CUPOS_LIMITE = JSON.parse(localStorage.getItem("latarge_cupos_limite") || "{}");
+    let INSCRIPCIONES_PREVIAS = JSON.parse(localStorage.getItem("latarge_inscripciones") || "[]");
+
+    // Usuarios del sistema bajo Principio de Menor Privilegio
+    // Nota: En producción con Supabase/Firebase esto se valida en servidor y RLS.
+    const DEFAULT_STAFF_USERS = [
+      {
+        id: "u_admin",
+        username: "admin",
+        password: "admin123",
+        nombre: "Administrador General LATARGE",
+        role: "admin",
+        sedeAsignada: "TODAS",
+        permisos: {
+          verificarPagos: true,
+          marcarCulminado: true,
+          editarCupos: true,
+          cambiarTasa: true,
+          gestionarPermisos: true
+        }
+      },
+      {
+        id: "u_sup_pf",
+        username: "sup_puntofijo",
+        password: "1234",
+        nombre: "Supervisor Sede Punto Fijo",
+        role: "supervisor",
+        sedeAsignada: "Punto Fijo",
+        // Menor privilegio por defecto: solo lectura en su sede hasta que el Admin le habilite acciones
+        permisos: {
+          verificarPagos: false,
+          marcarCulminado: false,
+          editarCupos: false,
+          cambiarTasa: false,
+          gestionarPermisos: false
+        }
+      },
+      {
+        id: "u_sup_coro",
+        username: "sup_coro",
+        password: "1234",
+        nombre: "Supervisor Sede Coro",
+        role: "supervisor",
+        sedeAsignada: "Coro",
+        permisos: {
+          verificarPagos: false,
+          marcarCulminado: false,
+          editarCupos: false,
+          cambiarTasa: false,
+          gestionarPermisos: false
+        }
+      },
+      {
+        id: "u_sup_churu",
+        username: "sup_churuguara",
+        password: "1234",
+        nombre: "Supervisor Sede Churuguara",
+        role: "supervisor",
+        sedeAsignada: "Churuguara",
+        permisos: {
+          verificarPagos: false,
+          marcarCulminado: false,
+          editarCupos: false,
+          cambiarTasa: false,
+          gestionarPermisos: false
+        }
+      },
+      {
+        id: "u_sup_maracay",
+        username: "sup_maracay",
+        password: "1234",
+        nombre: "Supervisor Sede Maracay",
+        role: "supervisor",
+        sedeAsignada: "Maracay",
+        permisos: {
+          verificarPagos: false,
+          marcarCulminado: false,
+          editarCupos: false,
+          cambiarTasa: false,
+          gestionarPermisos: false
+        }
+      },
+      {
+        id: "u_sup_dabajuro",
+        username: "sup_dabajuro",
+        password: "1234",
+        nombre: "Supervisor Sede Dabajuro",
+        role: "supervisor",
+        sedeAsignada: "Dabajuro",
+        permisos: {
+          verificarPagos: false,
+          marcarCulminado: false,
+          editarCupos: false,
+          cambiarTasa: false,
+          gestionarPermisos: false
+        }
+      }
+    ];
+
+    let STAFF_USERS = JSON.parse(localStorage.getItem("latarge_staff_users") || "null") || DEFAULT_STAFF_USERS;
+    let currentStaffUser = null;
+    let cursosElegidos = [];
+    let comprobanteData = null;
+
+    const OFERTA_SEDES = {
+      "Punto Fijo": [
+        "Asistente de Farmacia + almacenista",
+        "Inyectologia + Primeros auxilios",
+        "Farmacología Escencial",
+        "Asistente de laboratorio clinico",
+        "Peluquería canina",
+        "Cosmetología profesional + microneedling",
+        "Cosmiatria integral y estética corporal",
+        "Microneedling nivel avanzado (dermapen)",
+        "Masajista estético",
+        "Masoterapia profesional + maderoterapia",
+        "Técnico en cejas y pestañas + depilación corporal",
+        "Micropigmentación de cejas",
+        "Manicurista profesional básico",
+        "Manicurista profesional avanzado",
+        "Maquillaje básico y nivel avanzado",
+        "Barbería profesional",
+        "Técnico en reparación de teléfono celulares",
+        "Técnico en refrigeración y mantenimiento de aires acondicionados",
+        "Mecánico de motos",
+        "Técnico en reparación de computadoras",
+        "Sublimación+ estampados",
+        "Cocinero de primera",
+        "Pizzería",
+        "Panadero",
+        "Pastelero",
+        "Bartender",
+        "Barista básico, intermedio",
+        "Promotors de Venta e imagen de empresas",
+        "Decorador de eventos",
+        "Organizador de eventos",
+        "Dibujo de caricaturas",
+        "Ingles básico",
+        "Ingles intermedio",
+        "Ingles avanzado"
+      ],
+      "Coro": [
+        "Asistente de farmacia",
+        "Cosmetología profesional",
+        "Cosmiatria",
+        "Masoterapia",
+        "Masajes estéticos",
+        "Inyectologia",
+        "Primeros auxilios",
+        "Primeros auxilios psicológicos",
+        "Técnico en cejas y pestañas",
+        "Lashista",
+        "Manicurista y pedicure",
+        "Técnico en reparación de celulares",
+        "Técnico en reparación y mantenimiento de PC",
+        "Técnico en refrigeración",
+        "Ingles básico",
+        "Ingles intermedio",
+        "Ingles avanzado",
+        "Bartender básico",
+        "Bartender avanzado",
+        "Barista",
+        "Cejas y pestañas"
+      ],
+      "Churuguara": [
+        "Asistente de farmacia",
+        "Cosmetología profesional",
+        "Cosmiatria",
+        "Masoterapia",
+        "Masajes estéticos",
+        "Inyectologia",
+        "Primeros auxilios",
+        "Primeros auxilios psicológicos",
+        "Técnico en cejas y pestañas",
+        "Lashista",
+        "Manicurista y pedicure",
+        "Técnico en reparación de celulares",
+        "Técnico en reparación y mantenimiento de PC",
+        "Técnico en refrigeración",
+        "Ingles básico",
+        "Ingles intermedio",
+        "Ingles avanzado",
+        "Bartender básico",
+        "Bartender avanzado",
+        "Barista",
+        "Cejas y pestañas"
+      ],
+      "Maracay": [
+        "Asistente de farmacia",
+        "Cosmetología profesional",
+        "Cosmiatria",
+        "Masoterapia profesional",
+        "Técnico en cejas y pestañas",
+        "Micropigmentación de cejas",
+        "Bartender básico",
+        "Bartender avanzado",
+        "Barista"
+      ],
+      "Dabajuro": [
+        "Asistente de farmacia",
+        "Cosmetología",
+        "Asistente de laboratorio",
+        "Cosmiatria",
+        "Masoterapia",
+        "Inyectologia",
+        "Primeros auxilios",
+        "Técnico en cejas y pestañas",
+        "Manicurista y pedicure",
+        "Técnico en reparación de celulares y mantenimiento de PC",
+        "Técnico en refrigeración",
+        "Ingles básico",
+        "Ingles intermedio",
+        "Ingles avanzado",
+        "Dibujo y pintura"
+      ]
+    };
+
+    const DETALLES_PERSONALIZADOS = {};
+
+    document.getElementById("waLabel").textContent = WHATSAPP_TEXT;
+    document.getElementById("waLink").href = `https://wa.me/${WHATSAPP_NUMBER.replace(/\D/g, "")}`;
+    document.getElementById("dailyRateDisplay").textContent = `Bs. ${TASA_DEL_DIA.toFixed(2)} / $1`;
+
+    if (LOGO_URL.trim()) {
+      document.getElementById("headerLogo").src = LOGO_URL.trim();
+    }
+
+    function showLogo() {
+      document.getElementById("headerLogo").classList.remove("hidden");
+      document.getElementById("headerFallback").classList.add("hidden");
+    }
+
+    function hideLogo() {
+      document.getElementById("headerLogo").classList.add("hidden");
+      document.getElementById("headerFallback").classList.remove("hidden");
+    }
+
+    // --- CONTROL DE ACCESO Y PERMISOS (MENOR PRIVILEGIO) ---
+    function hasPermission(permName) {
+      if (!currentStaffUser) return false;
+      if (currentStaffUser.role === "admin") return true;
+      return Boolean(currentStaffUser.permisos && currentStaffUser.permisos[permName]);
+    }
+
+    function getAllowedCitiesForCurrentUser() {
+      if (!currentStaffUser) return [];
+      if (currentStaffUser.role === "admin" || currentStaffUser.sedeAsignada === "TODAS") {
+        return Object.keys(OFERTA_SEDES);
+      }
+      return [currentStaffUser.sedeAsignada];
+    }
+
+    function syncStaffNavigationUI() {
+      const isLogged = Boolean(currentStaffUser);
+      document.getElementById("navDirectivos").classList.toggle("hidden", !isLogged);
+      document.getElementById("navAdmin").classList.toggle("hidden", !isLogged);
+      document.getElementById("navCert").classList.toggle("hidden", !isLogged);
+
+      const accessBtn = document.getElementById("navStaffAccess");
+      if (isLogged) {
+        accessBtn.textContent = `Cerrar Sesión (${currentStaffUser.username})`;
+        accessBtn.onclick = logoutStaff;
+      } else {
+        accessBtn.textContent = "Acceso Personal";
+        accessBtn.onclick = openStaffAccess;
+      }
+    }
+
+    function openStaffAccess() {
+      if (currentStaffUser) {
+        openSection("secAdmin");
+        return;
+      }
+      openSection("secStaffLogin");
+    }
+
+    function handleStaffLogin(event) {
+      event.preventDefault();
+      const userVal = document.getElementById("loginUser").value.trim().toLowerCase();
+      const passVal = document.getElementById("loginPass").value;
+      const loginAlert = document.getElementById("loginAlert");
+
+      const found = STAFF_USERS.find(u => u.username.toLowerCase() === userVal && u.password === passVal);
+      if (!found) {
+        loginAlert.className = "alert-box error";
+        loginAlert.textContent = "Credenciales inválidas. Acceso permitido únicamente a administración y encargados de sede.";
+        return;
+      }
+
+      loginAlert.className = "alert-box";
+      currentStaffUser = found;
+      document.getElementById("loginPass").value = "";
+      syncStaffNavigationUI();
+      openSection("secAdmin");
+    }
+
+    function logoutStaff() {
+      currentStaffUser = null;
+      syncStaffNavigationUI();
+      openSection("secInfo");
+    }
+
+    function openSection(sectionId, btn) {
+      const protectedSections = ["secDirectivos", "secAdmin", "secCert"];
+      if (protectedSections.includes(sectionId) && !currentStaffUser) {
+        sectionId = "secStaffLogin";
+      }
+
+      ["secInfo", "secForm", "secStudentPortal", "secStaffLogin", "secDirectivos", "secAdmin", "secCert"].forEach(id => {
+        document.getElementById(id).classList.add("hidden");
+      });
+      document.getElementById(sectionId).classList.remove("hidden");
+
+      document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
+      const targetBtn = btn || document.querySelector(`[data-sec="${sectionId}"]`);
+      if (targetBtn) targetBtn.classList.add("active");
+
+      if (sectionId === "secInfo") {
+        renderCatalog();
+      } else if (sectionId === "secForm") {
+        populateCoursePicker();
+        renderSelectedCourses();
+      } else if (sectionId === "secDirectivos") {
+        initDirectivosPanel();
+      } else if (sectionId === "secAdmin") {
+        initAdminPanel();
+      }
+    }
+
+    // --- CATÁLOGO E INSCRIPCIÓN (PASOS 2 Y 3) ---
+    function getCourseCupoLimit(city, courseName) {
+      const key = `${city}::${courseName}`;
+      const val = Number(CUPOS_LIMITE[key]);
+      return Number.isFinite(val) && val > 0 ? val : CUPOS_POR_DEFECTO;
+    }
+
+    function getOccupiedSpots(city, courseName) {
+      let occupied = 0;
+      for (const ins of INSCRIPCIONES_PREVIAS) {
+        if (ins.estadoPago === "Rechazado") continue;
+        if (ins.sede !== city) continue;
+        if (Array.isArray(ins.cursos) && ins.cursos.some(c => c.nombre === courseName)) {
+          occupied++;
+        }
+      }
+      return occupied;
+    }
+
+    function getAvailableSpots(city, courseName) {
+      const limit = getCourseCupoLimit(city, courseName);
+      const occupied = getOccupiedSpots(city, courseName);
+      return {
+        limit,
+        occupied,
+        available: Math.max(0, limit - occupied),
+        isFull: occupied >= limit
+      };
+    }
+
+    function getCourseMeta(courseName) {
+      const custom = DETALLES_PERSONALIZADOS[courseName] || {};
+      return {
+        costoUSD: custom.costoUSD || 20,
+        horario: custom.horario || "Sábados · 8:00 AM a 12:00 PM (Consultar turno)"
+      };
+    }
+
+    function handleCityChange() {
+      cursosElegidos = [];
+      populateCoursePicker();
+      renderSelectedCourses();
+    }
+
+    function populateCoursePicker(preselectCourse = "") {
+      const city = document.getElementById("formCity").value;
+      const picker = document.getElementById("formCoursePicker");
+      const courses = OFERTA_SEDES[city] || [];
+
+      picker.innerHTML = courses.map(courseName => {
+        const spots = getAvailableSpots(city, courseName);
+        const statusLabel = spots.isFull
+          ? "LLENO"
+          : `${spots.available} cupo${spots.available === 1 ? "" : "s"} libre${spots.available === 1 ? "" : "s"}`;
+        return `<option value="${courseName.replace(/"/g, "&quot;")}">${courseName} (${statusLabel})</option>`;
+      }).join("");
+
+      if (preselectCourse && courses.includes(preselectCourse)) {
+        picker.value = preselectCourse;
+      }
+
+      updateAddCourseButton();
+    }
+
+    function updateAddCourseButton() {
+      const city = document.getElementById("formCity").value;
+      const course = document.getElementById("formCoursePicker").value;
+      const btn = document.getElementById("btnAddCourse");
+      const hint = document.getElementById("pickerCupoHint");
+
+      if (!course) {
+        btn.disabled = true;
+        hint.textContent = "No hay cursos disponibles en esta sede.";
+        return;
+      }
+
+      const spots = getAvailableSpots(city, course);
+      const alreadySelected = cursosElegidos.includes(course);
+
+      if (spots.isFull) {
+        btn.disabled = true;
+        hint.textContent = `Este curso alcanzó su límite de ${spots.limit} cupos y está LLENO.`;
+      } else if (alreadySelected) {
+        btn.disabled = true;
+        hint.textContent = `Ya agregaste este curso a tu lista (${spots.available} cupos disponibles).`;
+      } else {
+        btn.disabled = false;
+        hint.textContent = `Cupos disponibles: ${spots.available} de ${spots.limit}.`;
+      }
+    }
+
+    function addCourseToSelection() {
+      const city = document.getElementById("formCity").value;
+      const course = document.getElementById("formCoursePicker").value;
+      if (!course) return;
+
+      const spots = getAvailableSpots(city, course);
+      if (spots.isFull) {
+        showAlert("error", `El curso "${course}" en ${city} ya está lleno (${spots.limit}/${spots.limit} cupos).`);
+        updateAddCourseButton();
+        return;
+      }
+
+      if (!cursosElegidos.includes(course)) {
+        cursosElegidos.push(course);
+        toggleFieldError("errCourses", false);
+        renderSelectedCourses();
+        updateAddCourseButton();
+      }
+    }
+
+    function removeCourseFromSelection(courseName) {
+      cursosElegidos = cursosElegidos.filter(c => c !== courseName);
+      renderSelectedCourses();
+      updateAddCourseButton();
+    }
+
+    function renderSelectedCourses() {
+      const city = document.getElementById("formCity").value;
+      const listEl = document.getElementById("selectedCoursesList");
+
+      if (cursosElegidos.length === 0) {
+        listEl.innerHTML = `<div class="hint-text" style="padding:8px;">Aún no has agregado cursos. Elige uno arriba y haz clic en <strong>+ Agregar curso</strong>.</div>`;
+        updateEnrollmentSummary();
+        return;
+      }
+
+      listEl.innerHTML = cursosElegidos.map(courseName => {
+        const meta = getCourseMeta(courseName);
+        const montoBs = (meta.costoUSD * TASA_DEL_DIA).toFixed(2);
+        const spots = getAvailableSpots(city, courseName);
+
+        return `
+          <div class="selected-course-item">
+            <div class="selected-course-info">
+              <strong>${courseName}</strong>
+              <span>${meta.horario} · ${spots.available} cupo${spots.available === 1 ? "" : "s"} restante${spots.available === 1 ? "" : "s"}</span>
+            </div>
+            <div class="selected-course-right">
+              <span class="course-price-tag">$${meta.costoUSD.toFixed(2)} (Bs. ${montoBs})</span>
+              <button type="button" class="btn-remove" onclick="removeCourseFromSelection('${courseName.replace(/'/g, "\\'")}')">
+                Quitar
+              </button>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      updateEnrollmentSummary();
+    }
+
+    function updateEnrollmentSummary() {
+      const totalUSD = cursosElegidos.reduce((acc, courseName) => acc + getCourseMeta(courseName).costoUSD, 0);
+      const totalBs = totalUSD * TASA_DEL_DIA;
+
+      document.getElementById("summaryCoursesCount").textContent =
+        `${cursosElegidos.length} ${cursosElegidos.length === 1 ? "curso seleccionado" : "cursos seleccionados"}`;
+      document.getElementById("summaryRate").textContent = `Bs. ${TASA_DEL_DIA.toFixed(2)}`;
+      document.getElementById("summaryAmount").textContent = `$${totalUSD.toFixed(2)} · Bs. ${totalBs.toFixed(2)}`;
+    }
+
+    function goToEnroll(city, course) {
+      const spots = getAvailableSpots(city, course);
+      document.getElementById("formCity").value = city;
+      cursosElegidos = [];
+
+      if (!spots.isFull) {
+        cursosElegidos.push(course);
+      }
+
+      openSection("secForm");
+      populateCoursePicker(course);
+      renderSelectedCourses();
+
+      if (spots.isFull) {
+        showAlert("error", `El curso "${course}" en ${city} está lleno (${spots.limit}/${spots.limit} cupos). Puedes elegir otro curso disponible.`);
+      } else {
+        document.getElementById("enrollAlert").className = "alert-box";
+      }
+
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function calculateAge(birthDateStr) {
+      if (!birthDateStr) return null;
+      const birth = new Date(birthDateStr + "T00:00:00");
+      if (Number.isNaN(birth.getTime())) return null;
+
+      const today = new Date();
+      let age = today.getFullYear() - birth.getFullYear();
+      const monthDiff = today.getMonth() - birth.getMonth();
+      if (monthDiff < 0 || (monthDiff === 0 && today.getDate() < birth.getDate())) {
+        age--;
+      }
+      return age;
+    }
+
+    function validateAgeField() {
+      const birthVal = document.getElementById("studentBirth").value;
+      const errAge = document.getElementById("errAge");
+      const ageHint = document.getElementById("ageHint");
+
+      if (!birthVal) {
+        errAge.classList.remove("visible");
+        ageHint.textContent = "Debes tener al menos 15 años cumplidos.";
+        return false;
+      }
+
+      const age = calculateAge(birthVal);
+      if (age === null || age < 15) {
+        errAge.classList.add("visible");
+        ageHint.textContent = `Edad calculada: ${age ?? 0} años.`;
+        return false;
+      }
+
+      errAge.classList.remove("visible");
+      ageHint.textContent = `Edad verificada: ${age} años (cumple con el mínimo de 15 años).`;
+      return true;
+    }
+
+    function handleReceiptChange(event) {
+      const file = event.target.files[0];
+      const preview = document.getElementById("receiptPreview");
+      const thumb = document.getElementById("receiptThumb");
+      const fileNameEl = document.getElementById("receiptFileName");
+      const fileSizeEl = document.getElementById("receiptFileSize");
+      const errReceipt = document.getElementById("errReceipt");
+
+      comprobanteData = null;
+      preview.classList.remove("visible");
+
+      if (!file) return;
+
+      const maxBytes = 5 * 1024 * 1024;
+      if (file.size > maxBytes) {
+        errReceipt.textContent = "El archivo supera los 5 MB permitidos.";
+        errReceipt.classList.add("visible");
+        event.target.value = "";
+        return;
+      }
+
+      errReceipt.classList.remove("visible");
+      fileNameEl.textContent = file.name;
+      fileSizeEl.textContent = `${(file.size / 1024).toFixed(1)} KB`;
+
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        comprobanteData = {
+          name: file.name,
+          type: file.type,
+          size: file.size,
+          dataUrl: e.target.result
+        };
+
+        if (file.type.startsWith("image/")) {
+          thumb.src = e.target.result;
+          thumb.style.display = "block";
+        } else {
+          thumb.removeAttribute("src");
+          thumb.style.display = "none";
+        }
+        preview.classList.add("visible");
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function toggleFieldError(errId, show) {
+      const el = document.getElementById(errId);
+      if (!el) return;
+      el.classList.toggle("visible", show);
+    }
+
+    function showAlert(type, htmlOrText) {
+      const alertBox = document.getElementById("enrollAlert");
+      alertBox.className = `alert-box ${type}`;
+      alertBox.innerHTML = htmlOrText;
+    }
+
+    function saveInscripciones() {
+      localStorage.setItem("latarge_inscripciones", JSON.stringify(INSCRIPCIONES_PREVIAS));
+    }
+
+    function handleEnrollSubmit(event) {
+      event.preventDefault();
+
+      const city = document.getElementById("formCity").value;
+      const name = document.getElementById("studentName").value.trim();
+      const cedula = document.getElementById("studentId").value.trim();
+      const birth = document.getElementById("studentBirth").value;
+      const phone = document.getElementById("studentPhone").value.trim();
+      const email = document.getElementById("studentEmail").value.trim();
+      const ref = document.getElementById("paymentRef").value.trim();
+
+      const fullCourses = cursosElegidos.filter(c => getAvailableSpots(city, c).isFull);
+      if (fullCourses.length > 0) {
+        cursosElegidos = cursosElegidos.filter(c => !fullCourses.includes(c));
+        renderSelectedCourses();
+        populateCoursePicker();
+        showAlert(
+          "error",
+          `Los siguientes cursos ya completaron su cupo máximo y fueron retirados: <strong>${fullCourses.join(", ")}</strong>.`
+        );
+        return;
+      }
+
+      const validCourses = cursosElegidos.length > 0;
+      const validName = name.length >= 3;
+      const validId = cedula.length >= 5;
+      const validAge = validateAgeField();
+      const validPhone = phone.replace(/\D/g, "").length >= 7;
+      const validEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+      const validRef = ref.length >= 3;
+      const validReceipt = Boolean(comprobanteData);
+
+      toggleFieldError("errCourses", !validCourses);
+      toggleFieldError("errName", !validName);
+      toggleFieldError("errId", !validId);
+      toggleFieldError("errPhone", !validPhone);
+      toggleFieldError("errEmail", !validEmail);
+      toggleFieldError("errRef", !validRef);
+      toggleFieldError("errReceipt", !validReceipt);
+
+      if (!validCourses || !validName || !validId || !validAge || !validPhone || !validEmail || !validRef || !validReceipt) {
+        showAlert("error", "Por favor revisa los campos obligatorios (incluyendo al menos un curso disponible) antes de enviar.");
+        return;
+      }
+
+      const detalleCursos = cursosElegidos.map(courseName => {
+        const meta = getCourseMeta(courseName);
+        return {
+          nombre: courseName,
+          horario: meta.horario,
+          montoUSD: meta.costoUSD,
+          montoBs: Number((meta.costoUSD * TASA_DEL_DIA).toFixed(2)),
+          culminado: false
+        };
+      });
+
+      const totalUSD = Number(detalleCursos.reduce((sum, item) => sum + item.montoUSD, 0).toFixed(2));
+      const totalBs = Number((totalUSD * TASA_DEL_DIA).toFixed(2));
+
+      const record = {
+        id: "INS-" + Date.now(),
+        createdAt: new Date().toISOString(),
+        sede: city,
+        cursos: detalleCursos,
+        estudiante: {
+          nombre: name,
+          cedula,
+          fechaNacimiento: birth,
+          edad: calculateAge(birth),
+          telefono: phone,
+          correo: email
+        },
+        pago: {
+          montoUSD: totalUSD,
+          tasa: TASA_DEL_DIA,
+          montoBs: totalBs,
+          referencia: ref,
+          comprobante: comprobanteData
+        },
+        estadoPago: "Pendiente",
+        verificadoPor: null
+      };
+
+      INSCRIPCIONES_PREVIAS.push(record);
+      saveInscripciones();
+
+      const nombresInscritos = detalleCursos.map(c => c.nombre).join(", ");
+      showAlert(
+        "success",
+        `<strong>¡Solicitud registrada con éxito!</strong><br />
+        Código de seguimiento: <strong>${record.id}</strong> · Sede: <strong>${city}</strong><br />
+        Cursos (${detalleCursos.length}): <strong>${nombresInscritos}</strong><br />
+        Total reportado: <strong>$${totalUSD.toFixed(2)} (Bs. ${totalBs.toFixed(2)})</strong> · Estado: <strong>Pendiente por verificación de comprobante</strong>.`
+      );
+
+      document.getElementById("enrollForm").reset();
+      document.getElementById("receiptPreview").classList.remove("visible");
+      document.getElementById("ageHint").textContent = "Debes tener al menos 15 años cumplidos.";
+      comprobanteData = null;
+      cursosElegidos = [];
+      populateCoursePicker();
+      renderSelectedCourses();
+      renderCatalog();
+    }
+
+    function renderCatalog() {
+      const city = document.getElementById("infoCityFilter").value;
+      const query = document.getElementById("infoSearch").value.toLowerCase().trim();
+      const grid = document.getElementById("coursesGrid");
+
+      const list = (OFERTA_SEDES[city] || []).filter(name =>
+        name.toLowerCase().includes(query)
+      );
+
+      if (list.length === 0) {
+        grid.innerHTML = `<div class="card" style="grid-column:1/-1; text-align:center;">No se encontraron cursos con ese nombre en ${city}.</div>`;
+        return;
+      }
+
+      grid.innerHTML = list.map(courseName => {
+        const meta = getCourseMeta(courseName);
+        const montoBs = (meta.costoUSD * TASA_DEL_DIA).toFixed(2);
+        const spots = getAvailableSpots(city, courseName);
+
+        return `
+          <article class="course-item">
+            <div>
+              <div class="badges-row">
+                <span class="city-badge">${city}</span>
+                <span class="cupo-badge ${spots.isFull ? "full" : ""}">
+                  ${spots.isFull ? `Cupos llenos (${spots.limit}/${spots.limit})` : `Cupos: ${spots.available}/${spots.limit} libres`}
+                </span>
+              </div>
+              <h3>${courseName}</h3>
+              <div class="course-meta">
+                <span><strong>Inversión:</strong> $${meta.costoUSD.toFixed(2)} (Bs. ${montoBs})</span>
+                <span><strong>Horario:</strong> ${meta.horario}</span>
+              </div>
+            </div>
+            <button
+              class="btn-enroll"
+              ${spots.isFull ? "disabled" : ""}
+              onclick="goToEnroll('${city}', '${courseName.replace(/'/g, "\\'")}')">
+              ${spots.isFull ? "Curso lleno — Sin cupos" : "Inscribirme en este curso"}
+            </button>
+          </article>
+        `;
+      }).join("");
+    }
+
+    // --- PANEL 3: CONSULTA PÚBLICA PARA ESTUDIANTES ---
+    function lookupStudentStatus() {
+      const rawQuery = document.getElementById("studentLookupQuery").value.trim().toLowerCase();
+      const container = document.getElementById("studentLookupResults");
+
+      if (!rawQuery) {
+        container.innerHTML = `<div class="alert-box error">Por favor escribe tu cédula o tu código INS-...</div>`;
+        return;
+      }
+
+      const cleanQuery = rawQuery.replace(/[^a-z0-9]/g, "");
+      const matches = INSCRIPCIONES_PREVIAS.filter(ins => {
+        const cleanId = ins.id.toLowerCase().replace(/[^a-z0-9]/g, "");
+        const cleanCed = ins.estudiante.cedula.toLowerCase().replace(/[^a-z0-9]/g, "");
+        return cleanId === cleanQuery || cleanCed === cleanQuery;
+      });
+
+      if (matches.length === 0) {
+        container.innerHTML = `<div class="alert-box error">No se encontraron inscripciones asociadas a esa cédula o código.</div>`;
+        return;
+      }
+
+      container.innerHTML = matches.map(ins => {
+        const badgeClass = ins.estadoPago.toLowerCase();
+        const coursesHtml = ins.cursos.map(c => `
+          <div class="course-culminar-row">
+            <span><strong>${c.nombre}</strong> (${c.horario})</span>
+            <span class="status-pill ${c.culminado ? "aprobado" : "pendiente"}">
+              ${c.culminado ? "Curso Culminado" : "En curso / Pendiente"}
+            </span>
+          </div>
+        `).join("");
+
+        return `
+          <div class="perm-card" style="margin-bottom: 12px; background: #fff;">
+            <div class="badges-row">
+              <span class="city-badge">${ins.sede} · ${ins.id}</span>
+              <span class="status-pill ${badgeClass}">Pago: ${ins.estadoPago}</span>
+            </div>
+            <h4>${ins.estudiante.nombre} (${ins.estudiante.cedula})</h4>
+            <div class="hint-text" style="margin-bottom: 8px;">Referencia reportada: <strong>${ins.pago.referencia}</strong> · Monto: $${ins.pago.montoUSD.toFixed(2)}</div>
+            <div class="course-meta">${coursesHtml}</div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    // --- PANEL 2: DIRECTIVOS Y ENCARGADOS ---
+    function initDirectivosPanel() {
+      if (!currentStaffUser) return;
+      const allowedCities = getAllowedCitiesForCurrentUser();
+
+      document.getElementById("dirUserBanner").textContent = `${currentStaffUser.nombre} (${currentStaffUser.role === "admin" ? "Administrador General" : "Supervisor de Sede"})`;
+      document.getElementById("dirScopeBanner").textContent = currentStaffUser.role === "admin"
+        ? "Acceso global a todas las sedes"
+        : `Sede autorizada: ${currentStaffUser.sedeAsignada}`;
+
+      const select = document.getElementById("dirCityFilter");
+      select.innerHTML = (currentStaffUser.role === "admin" ? `<option value="TODAS">Todas las sedes</option>` : "") +
+        allowedCities.map(c => `<option value="${c}">${c}</option>`).join("");
+
+      renderDirectivosPanel();
+    }
+
+    function renderDirectivosPanel() {
+      const selectedCity = document.getElementById("dirCityFilter").value;
+      const allowedCities = getAllowedCitiesForCurrentUser();
+
+      const filtered = INSCRIPCIONES_PREVIAS.filter(ins => {
+        if (!allowedCities.includes(ins.sede)) return false;
+        if (selectedCity !== "TODAS" && ins.sede !== selectedCity) return false;
+        return true;
+      });
+
+      const pendientes = filtered.filter(i => i.estadoPago === "Pendiente").length;
+      const aprobados = filtered.filter(i => i.estadoPago === "Aprobado");
+      const totalUSD = aprobados.reduce((sum, i) => sum + Number(i.pago.montoUSD || 0), 0);
+      let culminadosCount = 0;
+      aprobados.forEach(i => i.cursos.forEach(c => { if (c.culminado) culminadosCount++; }));
+
+      document.getElementById("dirKpiGrid").innerHTML = `
+        <div class="kpi-card">
+          <span>Inscripciones Pendientes</span>
+          <strong>${pendientes}</strong>
+        </div>
+        <div class="kpi-card">
+          <span>Inscripciones Verificadas</span>
+          <strong>${aprobados.length}</strong>
+        </div>
+        <div class="kpi-card">
+          <span>Ingresos Verificados (USD)</span>
+          <strong>$${totalUSD.toFixed(2)}</strong>
+        </div>
+        <div class="kpi-card">
+          <span>Cursos Culminados</span>
+          <strong>${culminadosCount}</strong>
+        </div>
+      `;
+
+      const cityForTable = selectedCity === "TODAS" ? allowedCities[0] : selectedCity;
+      const coursesList = OFERTA_SEDES[cityForTable] || [];
+      const tbody = document.getElementById("dirCoursesTableBody");
+
+      tbody.innerHTML = coursesList.map(courseName => {
+        const spots = getAvailableSpots(cityForTable, courseName);
+        let culm = 0;
+        INSCRIPCIONES_PREVIAS.forEach(ins => {
+          if (ins.sede === cityForTable && ins.estadoPago === "Aprobado") {
+            ins.cursos.forEach(c => {
+              if (c.nombre === courseName && c.culminado) culm++;
+            });
+          }
+        });
+
+        return `
+          <tr>
+            <td><strong>${courseName}</strong> <span class="hint-text">(${cityForTable})</span></td>
+            <td>${spots.limit}</td>
+            <td>${spots.occupied}</td>
+            <td>${spots.available}</td>
+            <td><strong>${culm}</strong></td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    // --- PANEL 1: ADMINISTRATIVO Y MENOR PRIVILEGIO ---
+    function initAdminPanel() {
+      if (!currentStaffUser) return;
+
+      const allowedCities = getAllowedCitiesForCurrentUser();
+      const isAdmin = currentStaffUser.role === "admin";
+
+      const permsList = [];
+      if (hasPermission("verificarPagos")) permsList.push("Verificar pagos");
+      if (hasPermission("marcarCulminado")) permsList.push("Marcar culminación");
+      if (hasPermission("editarCupos")) permsList.push("Editar cupos");
+      if (hasPermission("cambiarTasa")) permsList.push("Actualizar tasa");
+
+      document.getElementById("adminUserBanner").textContent = `${currentStaffUser.nombre} · Sede: ${currentStaffUser.sedeAsignada}`;
+      document.getElementById("adminPermsBanner").textContent = permsList.length
+        ? `Permisos activos: ${permsList.join(" · ")}`
+        : "Modo solo lectura (solicita permisos al Administrador General)";
+
+      // Mostrar pestaña de permisos solo al Admin General
+      document.getElementById("btnTabPermisos").classList.toggle("hidden", !hasPermission("gestionarPermisos"));
+
+      // Configurar filtro de sedes
+      const adminCitySelect = document.getElementById("adminCityFilter");
+      adminCitySelect.innerHTML = (isAdmin ? `<option value="TODAS">Todas las sedes</option>` : "") +
+        allowedCities.map(c => `<option value="${c}">${c}</option>`).join("");
+
+      const cuposCitySelect = document.getElementById("cuposCityFilter");
+      cuposCitySelect.innerHTML = allowedCities.map(c => `<option value="${c}">${c}</option>`).join("");
+
+      // Tasa del día
+      const rateInput = document.getElementById("adminRateInput");
+      const rateBtn = document.getElementById("btnSaveRate");
+      rateInput.value = TASA_DEL_DIA.toFixed(2);
+      rateInput.disabled = !hasPermission("cambiarTasa");
+      rateBtn.disabled = !hasPermission("cambiarTasa");
+
+      renderAdminInscriptions();
+      renderCuposManager();
+      if (hasPermission("gestionarPermisos")) {
+        renderSupervisorsPermissions();
+      }
+    }
+
+    function switchAdminSubtab(subtabId, btn) {
+      ["subInscripciones", "subCupos", "subPermisos"].forEach(id => {
+        document.getElementById(id).classList.add("hidden");
+      });
+      document.getElementById(subtabId).classList.remove("hidden");
+
+      document.querySelectorAll(".subtab-btn").forEach(b => b.classList.remove("active"));
+      if (btn) btn.classList.add("active");
+    }
+
+    function renderAdminInscriptions() {
+      const allowedCities = getAllowedCitiesForCurrentUser();
+      const cityFilter = document.getElementById("adminCityFilter").value;
+      const statusFilter = document.getElementById("adminStatusFilter").value;
+      const search = document.getElementById("adminSearchInput").value.toLowerCase().trim();
+
+      const canVerify = hasPermission("verificarPagos");
+      const canGraduate = hasPermission("marcarCulminado");
+
+      const list = INSCRIPCIONES_PREVIAS.filter(ins => {
+        if (!allowedCities.includes(ins.sede)) return false;
+        if (cityFilter !== "TODAS" && ins.sede !== cityFilter) return false;
+        if (statusFilter !== "TODOS" && ins.estadoPago !== statusFilter) return false;
+        if (search) {
+          const blob = `${ins.id} ${ins.estudiante.nombre} ${ins.estudiante.cedula} ${ins.pago.referencia}`.toLowerCase();
+          if (!blob.includes(search)) return false;
+        }
+        return true;
+      }).slice().reverse();
+
+      const tbody = document.getElementById("adminInscriptionsBody");
+      if (list.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="5" style="text-align:center; padding:18px; color:var(--muted);">No hay registros que coincidan con el filtro actual.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = list.map(ins => {
+        const badgeClass = ins.estadoPago.toLowerCase();
+        const isPaidApproved = ins.estadoPago === "Aprobado";
+
+        const cursosRows = ins.cursos.map((c, idx) => `
+          <div class="course-culminar-row">
+            <div>
+              <strong>${c.nombre}</strong>
+              <div class="hint-text">$${Number(c.montoUSD).toFixed(2)}</div>
+            </div>
+            <div>
+              ${c.culminado
+                ? `<span class="status-pill aprobado">Culminado</span> `
+                : `<span class="status-pill pendiente">Cursando</span> `}
+              <button
+                type="button"
+                class="btn-sm ${c.culminado ? "btn-reject" : "btn-approve"}"
+                ${(!canGraduate || !isPaidApproved) ? "disabled" : ""}
+                title="${!isPaidApproved ? "Primero debe aprobarse el pago" : (!canGraduate ? "Sin permiso para marcar culminación" : "")}"
+                onclick="toggleCourseCulminado('${ins.id}', ${idx})">
+                ${c.culminado ? "Revertir" : "Marcar Culminado"}
+              </button>
+            </div>
+          </div>
+        `).join("");
+
+        return `
+          <tr>
+            <td>
+              <strong>${ins.id}</strong><br />
+              <span class="hint-text">${new Date(ins.createdAt).toLocaleDateString("es-VE")}</span>
+            </td>
+            <td>
+              <strong>${ins.estudiante.nombre}</strong><br />
+              <span class="hint-text">CI: ${ins.estudiante.cedula} (${ins.estudiante.edad} años)</span><br />
+              <span class="hint-text">Tel: ${ins.estudiante.telefono}</span>
+            </td>
+            <td>
+              <span class="city-badge" style="margin-bottom:6px;">${ins.sede}</span>
+              ${cursosRows}
+            </td>
+            <td>
+              <strong>$${Number(ins.pago.montoUSD).toFixed(2)}</strong> (Bs. ${Number(ins.pago.montoBs).toFixed(2)})<br />
+              <span class="hint-text">Ref: <strong>${ins.pago.referencia}</strong></span><br />
+              <button type="button" class="btn-sm btn-view" style="margin-top:6px;" onclick="openReceiptModal('${ins.id}')">
+                Ver Comprobante
+              </button>
+            </td>
+            <td>
+              <span class="status-pill ${badgeClass}">${ins.estadoPago}</span>
+              ${ins.verificadoPor ? `<div class="hint-text" style="margin-top:4px;">Por: ${ins.verificadoPor}</div>` : ""}
+              <div style="display:flex; gap:6px; margin-top:8px; flex-wrap:wrap;">
+                <button
+                  type="button"
+                  class="btn-sm btn-approve"
+                  ${!canVerify ? "disabled" : ""}
+                  onclick="setInscriptionPaymentStatus('${ins.id}', 'Aprobado')">
+                  Aprobar Pago
+                </button>
+                <button
+                  type="button"
+                  class="btn-sm btn-reject"
+                  ${!canVerify ? "disabled" : ""}
+                  onclick="setInscriptionPaymentStatus('${ins.id}', 'Rechazado')">
+                  Rechazar
+                </button>
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    function setInscriptionPaymentStatus(insId, newStatus) {
+      if (!hasPermission("verificarPagos")) return;
+      const ins = INSCRIPCIONES_PREVIAS.find(i => i.id === insId);
+      if (!ins) return;
+
+      // Si se reactiva un rechazado, verificar que aún haya cupo en sus cursos
+      if (ins.estadoPago === "Rechazado" && newStatus !== "Rechazado") {
+        const sinCupo = ins.cursos.find(c => getAvailableSpots(ins.sede, c.nombre).isFull);
+        if (sinCupo) {
+          alert(`No se puede reactivar porque el curso "${sinCupo.nombre}" en ${ins.sede} ya llegó a su límite de cupos.`);
+          return;
+        }
+      }
+
+      ins.estadoPago = newStatus;
+      ins.verificadoPor = currentStaffUser.username;
+      saveInscripciones();
+      renderAdminInscriptions();
+      renderCatalog();
+    }
+
+    function toggleCourseCulminado(insId, courseIndex) {
+      if (!hasPermission("marcarCulminado")) return;
+      const ins = INSCRIPCIONES_PREVIAS.find(i => i.id === insId);
+      if (!ins || ins.estadoPago !== "Aprobado" || !ins.cursos[courseIndex]) return;
+
+      ins.cursos[courseIndex].culminado = !ins.cursos[courseIndex].culminado;
+      saveInscripciones();
+      renderAdminInscriptions();
+    }
+
+    // --- VISOR DE COMPROBANTE PARA VERIFICACIÓN ---
+    function openReceiptModal(insId) {
+      const ins = INSCRIPCIONES_PREVIAS.find(i => i.id === insId);
+      if (!ins) return;
+
+      const canVerify = hasPermission("verificarPagos");
+      document.getElementById("modalReceiptDetails").innerHTML = `
+        <span><strong>Estudiante:</strong> ${ins.estudiante.nombre} (${ins.estudiante.cedula})</span>
+        <span><strong>Sede:</strong> ${ins.sede} · <strong>Código:</strong> ${ins.id}</span>
+        <span><strong>Nro. de Operación / Referencia:</strong> ${ins.pago.referencia}</span>
+        <span><strong>Monto reportado:</strong> $${Number(ins.pago.montoUSD).toFixed(2)} · Bs. ${Number(ins.pago.montoBs).toFixed(2)} (Tasa: Bs. ${Number(ins.pago.tasa).toFixed(2)})</span>
+      `;
+
+      const viewer = document.getElementById("modalReceiptViewer");
+      const comp = ins.pago.comprobante;
+      if (comp && comp.dataUrl) {
+        if (comp.type && comp.type.startsWith("image/")) {
+          viewer.innerHTML = `<img src="${comp.dataUrl}" alt="Comprobante de pago" />`;
+        } else {
+          viewer.innerHTML = `<iframe src="${comp.dataUrl}" title="Comprobante PDF"></iframe>`;
+        }
+      } else {
+        viewer.innerHTML = `<div class="hint-text">No se adjuntó vista previa del archivo.</div>`;
+      }
+
+      document.getElementById("modalReceiptActions").innerHTML = canVerify
+        ? `
+          <button type="button" class="btn-sm btn-reject" onclick="setInscriptionPaymentStatus('${ins.id}', 'Rechazado'); closeReceiptModal();">
+            Rechazar Comprobante
+          </button>
+          <button type="button" class="btn-sm btn-approve" onclick="setInscriptionPaymentStatus('${ins.id}', 'Aprobado'); closeReceiptModal();">
+            Confirmar Veracidad y Aprobar
+          </button>
+        `
+        : `<span class="hint-text">Modo solo lectura (no tienes permiso para aprobar/rechazar pagos).</span>`;
+
+      document.getElementById("receiptModal").classList.remove("hidden");
+    }
+
+    function closeReceiptModal() {
+      document.getElementById("receiptModal").classList.add("hidden");
+    }
+
+    // --- GESTIÓN DE CUPOS LÍMITE Y TASA ---
+    function saveDailyRate() {
+      if (!hasPermission("cambiarTasa")) return;
+      const val = Number(document.getElementById("adminRateInput").value);
+      if (!Number.isFinite(val) || val <= 0) {
+        alert("Ingresa una tasa válida mayor a 0.");
+        return;
+      }
+      TASA_DEL_DIA = val;
+      localStorage.setItem("latarge_tasa_dia", String(TASA_DEL_DIA));
+      document.getElementById("dailyRateDisplay").textContent = `Bs. ${TASA_DEL_DIA.toFixed(2)} / $1`;
+      renderCatalog();
+      updateEnrollmentSummary();
+      alert(`Tasa oficial actualizada a Bs. ${TASA_DEL_DIA.toFixed(2)} / $1`);
+    }
+
+    function renderCuposManager() {
+      const city = document.getElementById("cuposCityFilter").value;
+      const query = document.getElementById("cuposSearchInput").value.toLowerCase().trim();
+      const canEditCupos = hasPermission("editarCupos");
+      const tbody = document.getElementById("cuposManagerBody");
+
+      const courses = (OFERTA_SEDES[city] || []).filter(c => c.toLowerCase().includes(query));
+      tbody.innerHTML = courses.map((courseName, idx) => {
+        const spots = getAvailableSpots(city, courseName);
+        const inputId = `cupo_input_${idx}`;
+
+        return `
+          <tr>
+            <td><strong>${courseName}</strong></td>
+            <td>${spots.occupied} ocupado${spots.occupied === 1 ? "" : "s"}</td>
+            <td>
+              <input
+                type="number"
+                id="${inputId}"
+                min="1"
+                max="500"
+                value="${spots.limit}"
+                ${!canEditCupos ? "disabled" : ""}
+                style="width: 100px;" />
+            </td>
+            <td>
+              <button
+                type="button"
+                class="btn-sm btn-view"
+                ${!canEditCupos ? "disabled" : ""}
+                onclick="saveCourseCupoLimit('${city}', '${courseName.replace(/'/g, "\\'")}', '${inputId}')">
+                Guardar Cupo
+              </button>
+            </td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    function saveCourseCupoLimit(city, courseName, inputId) {
+      if (!hasPermission("editarCupos")) return;
+      const val = Number(document.getElementById(inputId).value);
+      if (!Number.isInteger(val) || val < 1) {
+        alert("El cupo límite debe ser un número entero mayor o igual a 1.");
+        return;
+      }
+
+      CUPOS_LIMITE[`${city}::${courseName}`] = val;
+      localStorage.setItem("latarge_cupos_limite", JSON.stringify(CUPOS_LIMITE));
+      renderCuposManager();
+      renderCatalog();
+      alert(`Cupo máximo de "${courseName}" (${city}) actualizado a ${val} estudiantes.`);
+    }
+
+    // --- GESTIÓN DE PERMISOS DE SUPERVISORES (MENOR PRIVILEGIO) ---
+    function renderSupervisorsPermissions() {
+      if (!hasPermission("gestionarPermisos")) return;
+      const grid = document.getElementById("supervisorsPermGrid");
+      const supervisors = STAFF_USERS.filter(u => u.role === "supervisor");
+
+      grid.innerHTML = supervisors.map(sup => `
+        <div class="perm-card">
+          <span class="city-badge" style="margin-bottom:6px;">Sede: ${sup.sedeAsignada}</span>
+          <h4>${sup.nombre}</h4>
+          <div class="hint-text">Usuario: <code>${sup.username}</code></div>
+
+          <label class="perm-check">
+            <input type="checkbox" ${sup.permisos.verificarPagos ? "checked" : ""}
+              onchange="toggleSupervisorPerm('${sup.id}', 'verificarPagos', this.checked)" />
+            Verificar y aprobar/rechazar pagos
+          </label>
+
+          <label class="perm-check">
+            <input type="checkbox" ${sup.permisos.marcarCulminado ? "checked" : ""}
+              onchange="toggleSupervisorPerm('${sup.id}', 'marcarCulminado', this.checked)" />
+            Marcar estudiantes que culminaron curso
+          </label>
+
+          <label class="perm-check">
+            <input type="checkbox" ${sup.permisos.editarCupos ? "checked" : ""}
+              onchange="toggleSupervisorPerm('${sup.id}', 'editarCupos', this.checked)" />
+            Editar cupos límite de su sede
+          </label>
+
+          <label class="perm-check">
+            <input type="checkbox" ${sup.permisos.cambiarTasa ? "checked" : ""}
+              onchange="toggleSupervisorPerm('${sup.id}', 'cambiarTasa', this.checked)" />
+            Actualizar tasa del dólar del día
+          </label>
+        </div>
+      `).join("");
+    }
+
+    function toggleSupervisorPerm(userId, permKey, value) {
+      if (!hasPermission("gestionarPermisos")) return;
+      const user = STAFF_USERS.find(u => u.id === userId);
+      if (!user) return;
+
+      user.permisos[permKey] = Boolean(value);
+      localStorage.setItem("latarge_staff_users", JSON.stringify(STAFF_USERS));
+    }
+
+    syncStaffNavigationUI();
+    populateCoursePicker();
+    renderSelectedCourses();
+    renderCatalog();
+  </script>
+</body>
+</html>
